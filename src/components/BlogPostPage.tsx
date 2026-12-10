@@ -205,6 +205,120 @@ function CodeBlock({ lang, code }: { lang: string; code: string }) {
   );
 }
 
+export function ArticleBody({ content }: { content: string }) {
+  return parseMarkdown(content).map((block, idx) => {
+    switch (block.kind) {
+      case 'h2':
+        return (
+          <h2
+            key={idx}
+            className="mb-4 mt-14 text-2xl font-black tracking-tight text-slate-900 first:mt-0 dark:text-white md:text-3xl"
+          >
+            {block.text}
+          </h2>
+        );
+      case 'h3':
+        return (
+          <h3
+            key={idx}
+            className="mb-3 mt-8 text-lg font-bold text-slate-800 dark:text-slate-100 md:text-xl"
+          >
+            {renderInline(block.text)}
+          </h3>
+        );
+      case 'p':
+        return (
+          <p
+            key={idx}
+            className="mb-5 text-sm leading-relaxed text-slate-600 dark:text-zinc-300 md:text-base"
+          >
+            {renderInline(block.text)}
+          </p>
+        );
+      case 'code':
+        return (
+          <Fragment key={idx}>
+            <CodeBlock lang={block.lang} code={block.code} />
+          </Fragment>
+        );
+      case 'ul':
+        return (
+          <ul
+            key={idx}
+            className="mb-6 list-disc space-y-2 pl-6 text-sm leading-relaxed text-slate-600 dark:text-zinc-300 md:text-base"
+          >
+            {block.items.map((item, itemIdx) => (
+              <li key={itemIdx}>{renderInline(item)}</li>
+            ))}
+          </ul>
+        );
+      case 'ol':
+        return (
+          <ol
+            key={idx}
+            className="mb-6 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-slate-600 dark:text-zinc-300 md:text-base"
+          >
+            {block.items.map((item, itemIdx) => (
+              <li key={itemIdx}>{renderInline(item)}</li>
+            ))}
+          </ol>
+        );
+      case 'quote':
+        return (
+          <blockquote
+            key={idx}
+            className="my-8 rounded-r-2xl border-l-4 border-pink-500 bg-pink-500/5 p-5 dark:bg-pink-500/10"
+          >
+            <p className="text-sm font-medium leading-relaxed text-slate-700 dark:text-zinc-200 md:text-base">
+              {renderInline(block.text)}
+            </p>
+          </blockquote>
+        );
+      case 'table':
+        return (
+          <div
+            key={idx}
+            className="my-8 overflow-x-auto rounded-2xl border border-slate-200 dark:border-zinc-800"
+          >
+            <table className="w-full text-left text-xs md:text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-100 dark:border-zinc-800 dark:bg-zinc-900">
+                  {block.rows[0]?.map((cell, cellIdx) => (
+                    <th
+                      key={cellIdx}
+                      className="whitespace-nowrap px-4 py-3 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400"
+                    >
+                      {renderInline(cell)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.slice(1).map((row, rowIdx) => (
+                  <tr
+                    key={rowIdx}
+                    className="border-b border-slate-100 last:border-0 dark:border-zinc-900"
+                  >
+                    {row.map((cell, cellIdx) => (
+                      <td
+                        key={cellIdx}
+                        className="px-4 py-3 align-top text-slate-600 dark:text-zinc-300"
+                      >
+                        {renderInline(cell)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      default:
+        return null;
+    }
+  });
+}
+
 export default function BlogPostPage({
   slug,
   language,
@@ -245,7 +359,6 @@ export default function BlogPostPage({
     );
   }
 
-  const blocks = parseMarkdown(post.content);
   const colonIdx = post.title.indexOf(':');
   const titleMain = colonIdx > -1 ? `${post.title.slice(0, colonIdx)}:` : post.title;
   const titleAccent = colonIdx > -1 ? post.title.slice(colonIdx + 1).trim() : '';
@@ -334,117 +447,7 @@ export default function BlogPostPage({
           transition={{ duration: 0.45, delay: 0.16 }}
           className={`space-y-1 ${isUrdu ? 'text-right' : ''}`}
         >
-          {blocks.map((block, idx) => {
-            switch (block.kind) {
-              case 'h2':
-                return (
-                  <h2
-                    key={idx}
-                    className="mb-4 mt-14 text-2xl font-black tracking-tight text-slate-900 first:mt-0 dark:text-white md:text-3xl"
-                  >
-                    {block.text}
-                  </h2>
-                );
-              case 'h3':
-                return (
-                  <h3
-                    key={idx}
-                    className="mb-3 mt-8 text-lg font-bold text-slate-800 dark:text-slate-100 md:text-xl"
-                  >
-                    {renderInline(block.text)}
-                  </h3>
-                );
-              case 'p':
-                return (
-                  <p
-                    key={idx}
-                    className="mb-5 text-sm leading-relaxed text-slate-600 dark:text-zinc-300 md:text-base"
-                  >
-                    {renderInline(block.text)}
-                  </p>
-                );
-              case 'code':
-                return (
-                  <Fragment key={idx}>
-                    <CodeBlock lang={block.lang} code={block.code} />
-                  </Fragment>
-                );
-              case 'ul':
-                return (
-                  <ul
-                    key={idx}
-                    className="mb-6 list-disc space-y-2 pl-6 text-sm leading-relaxed text-slate-600 dark:text-zinc-300 md:text-base"
-                  >
-                    {block.items.map((item, itemIdx) => (
-                      <li key={itemIdx}>{renderInline(item)}</li>
-                    ))}
-                  </ul>
-                );
-              case 'ol':
-                return (
-                  <ol
-                    key={idx}
-                    className="mb-6 list-decimal space-y-2 pl-6 text-sm leading-relaxed text-slate-600 dark:text-zinc-300 md:text-base"
-                  >
-                    {block.items.map((item, itemIdx) => (
-                      <li key={itemIdx}>{renderInline(item)}</li>
-                    ))}
-                  </ol>
-                );
-              case 'quote':
-                return (
-                  <blockquote
-                    key={idx}
-                    className="my-8 rounded-r-2xl border-l-4 border-pink-500 bg-pink-500/5 p-5 dark:bg-pink-500/10"
-                  >
-                    <p className="text-sm font-medium leading-relaxed text-slate-700 dark:text-zinc-200 md:text-base">
-                      {renderInline(block.text)}
-                    </p>
-                  </blockquote>
-                );
-              case 'table':
-                return (
-                  <div
-                    key={idx}
-                    className="my-8 overflow-x-auto rounded-2xl border border-slate-200 dark:border-zinc-800"
-                  >
-                    <table className="w-full text-left text-xs md:text-sm">
-                      <thead>
-                        <tr className="border-b border-slate-200 bg-slate-100 dark:border-zinc-800 dark:bg-zinc-900">
-                          {block.rows[0]?.map((cell, cellIdx) => (
-                            <th
-                              key={cellIdx}
-                              className="whitespace-nowrap px-4 py-3 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-zinc-400"
-                            >
-                              {renderInline(cell)}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {block.rows.slice(1).map((row, rowIdx) => (
-                          <tr
-                            key={rowIdx}
-                            className="border-b border-slate-100 last:border-0 dark:border-zinc-900"
-                          >
-                            {row.map((cell, cellIdx) => (
-                              <td
-                                key={cellIdx}
-                                className="px-4 py-3 align-top text-slate-600 dark:text-zinc-300"
-                              >
-                                {renderInline(cell)}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                );
-              default:
-                return null;
-            }
-          })}
+          <ArticleBody content={post.content} />
         </motion.article>
 
         {/* End CTA */}
