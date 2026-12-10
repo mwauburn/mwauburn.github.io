@@ -75,8 +75,8 @@ export default function Experience({ t, language }: ExperienceProps) {
         ur: 'سافٹ ویئر انجینئرنگ انٹرن'
       },
       company: {
-        en: 'TechVantage Systems',
-        ur: 'ٹیک وینٹیج سسٹمز'
+        en: 'Getwebix',
+        ur: 'گیٹ ویبکس'
       },
       location: {
         en: 'Pakistan',
