@@ -180,6 +180,7 @@ async function main() {
   if (!fs.existsSync(templatePath)) {
     throw new Error(`Template not found: ${templatePath}. Run "vite build" first.`);
   }
+  fs.copyFileSync(path.join(ROOT, 'resume.pdf'), path.join(ROOT, 'dist', 'resume.pdf'));
   const template = fs.readFileSync(templatePath, 'utf8');
 
   const posts = await loadBlogPosts();
