@@ -34,3 +34,13 @@ for (const pathname of ['', 'ur/']) {
     assert.ok(html.includes(`hreflang="${language}" href="https://awaisahmd.me${path}"`));
   }
 }
+
+assert.equal(read('sitemap.xml'), read('public/sitemap.xml'));
+assert.equal(read('sitemap.xml'), read('dist/sitemap.xml'));
+assert.equal(urls.length, new Set(urls.map(url => url.href)).size);
+const dates = [...read('sitemap.xml').matchAll(/<lastmod>([^<]+)<\/lastmod>/g)];
+assert.equal(dates.length, urls.length);
+for (const [, date] of dates) {
+  assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(date <= new Date().toISOString().slice(0, 10));
+}

@@ -18,6 +18,7 @@ import { ArticleBody, ArticleByline } from '../src/components/BlogPostPage.tsx';
 import { blogPostsData, translations } from '../src/data/portfolioData.ts';
 import Hero from '../src/components/Hero.tsx';
 import { writeAgentResources } from './write-agent-resources.mjs';
+import { writeSitemap } from './write-sitemap.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -234,17 +235,22 @@ async function main() {
   const routes = [...STATIC_ROUTES, ...blogRoutes];
   writeAgentResources(routes, SITE);
   const written = [];
+  const changedUrls = new Set();
 
   for (const route of routes) {
     const outPath = path.join(ROOT, route.stub);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     const page = injectMeta(template, route, routes);
+    const changed = !fs.existsSync(outPath) || fs.readFileSync(outPath, 'utf8') !== page;
+    if (changed) changedUrls.add(SITE + route.url);
     const distPath = path.join(ROOT, 'dist', route.stub);
     fs.mkdirSync(path.dirname(distPath), { recursive: true });
     fs.writeFileSync(distPath, page, 'utf8');
     fs.writeFileSync(outPath, page, 'utf8');
     written.push(route.stub);
   }
+
+  writeSitemap(routes, changedUrls, SITE);
 
   console.log(`[route-stubs] Wrote ${written.length} route files with per-page SEO metadata:`);
   for (const file of written) console.log(`  - ${file}`);
