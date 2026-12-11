@@ -18,8 +18,7 @@ export default function LuminaDetail({ setCurrentPage, setActiveSection }: Lumin
       appIcon={<img src="/app-icons/lumina.png" alt="Lumina app icon" className="h-full w-full object-cover rounded-2xl" />}
       theme="amber"
       actions={[
-        { label: 'GitHub', href: 'https://github.com/iawaisahmd/lumina_skincare', icon: 'github' },
-        { label: 'Web Demo', href: 'https://lumina.awrs.me', icon: 'external' },
+        { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.lumina.skincare', icon: 'external' },
         { label: 'Privacy Policy', href: '/privacy/lumina-privacy-policy.html', icon: 'privacy' }
       ]}
       specs={[

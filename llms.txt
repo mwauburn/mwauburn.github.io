@@ -1,25 +1,29 @@
 # Awais Ahmad Portfolio
 
-> Awais Ahmad is a Flutter and mobile app developer focused on Flutter apps, Android development, AI-powered mobile apps, Firebase, and product-focused MVP development.
+> Awais Ahmad builds Flutter and Android apps and writes about their architecture, state management, and AI integration.
 
-## Main Pages
+## Portfolio
 
-- [Home](https://awaisahmd.me/): Portfolio homepage with profile, skills, experience, projects, guestbook, and contact sections.
-- [Projects](https://awaisahmd.me/projects): Main project gallery featuring Shukar Daily, Lumina, and PackPrep.
-- [Blog](https://awaisahmd.me/blog): Technical writing and development articles.
-- [Contact](https://awaisahmd.me/contact): Contact page for project inquiries.
+- [Profile](https://awaisahmd.me/): Experience, skills and projects.
+- [Projects](https://awaisahmd.me/projects/): Mobile app portfolio.
+- [Articles](https://awaisahmd.me/blog/): Flutter development guides.
+- [Contact](https://awaisahmd.me/contact/): Project inquiries.
+- [Resume (PDF)](https://awaisahmd.me/resume.pdf): Professional background.
 
-## Featured Apps
+## Apps
 
-- [Shukar Daily](https://awaisahmd.me/apps/shukar-daily): Offline-first Islamic gratitude journal and counter app.
-- [Lumina](https://awaisahmd.me/apps/lumina): Cosmetic ingredient scanner and skin safety analyzer.
-- [PackPrep](https://awaisahmd.me/apps/packprep): Travel packing list and trip planning app, listed as Travel Packing List: PackPrep.
+- [Shukar Daily — Islamic Gratitude Journal & Counter App](https://awaisahmd.me/apps/shukar-daily/): Shukar Daily is an offline-first Islamic gratitude journal and dhikr counter app by Awais Ahmad. Available on Google Play.
+- [Lumina — Cosmetic Ingredient Scanner & Skin Safety App](https://awaisahmd.me/apps/lumina/): Lumina scans cosmetic ingredients and analyzes skin safety in seconds. A Flutter app by Awais Ahmad.
+- [PackPrep — Travel Packing List & Trip Planning App](https://awaisahmd.me/apps/packprep/): PackPrep builds smart travel packing lists and plans trips with ease. A Flutter app by Awais Ahmad.
 
-## Featured Blog Posts
+## Articles in Markdown
 
-- [Flutter State Management in 2026](https://awaisahmd.me/blog/flutter-state-management-2026): Comparison of setState, Provider, Riverpod, and BLoC for Flutter applications.
+- [Flutter MCP Server in 2026: Use AI Agents with Flutter](https://awaisahmd.me/blog/flutter-mcp-server-2026/article.md): The Dart and Flutter MCP server lets a coding assistant inspect analyzer errors, run tests, and query a running Flutter app from your editor.
+- [Flutter Clean Architecture in 2026: A Practical Guide for Real Apps](https://awaisahmd.me/blog/flutter-clean-architecture-2026/article.md): Keep widgets focused on displaying state, put UI logic in view models, and use repositories to manage data. These boundaries let you test each part of a Flutter app independently.
+- [How to Add AI to a Flutter App in 2026](https://awaisahmd.me/blog/add-ai-flutter-app-2026/article.md): Use the Firebase AI Logic SDK to call Gemini from Flutter. Keep model requests in a service so your widgets can handle loading, streamed responses, and errors.
+- [Flutter State Management in 2026: setState vs Provider vs Riverpod vs BLoC](https://awaisahmd.me/blog/flutter-state-management-2026/article.md): Use setState for widget-local changes. When screens share state, choose Provider, Riverpod, or BLoC based on how you load data, test logic, and trace updates.
+- [How to Build an AI Agent App with Flutter in 2026](https://awaisahmd.me/blog/build-ai-agent-flutter-app-2026/article.md): Give Gemini a set of tools and handle its function calls in your application. The Flutter UI can show the proposed action and ask the user to confirm before making a change.
 
-## Site Files
+## Optional
 
-- [Sitemap](https://awaisahmd.me/sitemap.xml): XML sitemap for public pages.
-- [Robots](https://awaisahmd.me/robots.txt): Crawling rules and sitemap location.
+- [Sitemap](https://awaisahmd.me/sitemap.xml): Canonical portfolio pages.

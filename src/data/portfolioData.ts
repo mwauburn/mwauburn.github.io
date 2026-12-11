@@ -219,7 +219,7 @@ export const blogPostsData: BlogPost[] = [
   {
     id: "flutter-mcp-server-2026",
     title: "Flutter MCP Server in 2026: Use AI Agents with Flutter",
-    summary: "Learn how the Flutter MCP server connects AI coding agents to Dart and Flutter tools for smarter workflows with Cursor, Copilot, Codex, and Claude Code.",
+    summary: "The Dart and Flutter MCP server lets a coding assistant inspect analyzer errors, run tests, and query a running Flutter app from your editor.",
     date: "August 24, 2026",
     readTime: "11 min read",
     tags: ["Flutter", "MCP", "AI Agents", "Dart", "Developer Tools"],
@@ -229,7 +229,7 @@ export const blogPostsData: BlogPost[] = [
 
 The reason is simple: assistants no longer need to rely only on the code they can read. With the **Flutter MCP server**, an AI agent can interact with Dart and Flutter tooling, inspect running apps, analyze errors, run tests, manage packages, and even trigger hot reload.
 
-Flutter now documents the Dart and Flutter MCP server as part of its official AI tooling stack, alongside agent skills, AI rules, and editor plugins.
+[Flutter's AI development guide](https://docs.flutter.dev/ai/get-started) documents the Dart and Flutter MCP server as part of its official AI tooling stack, alongside agent skills, AI rules, and editor plugins.
 
 For developers, startups, and small teams, this creates a faster workflow without giving up the normal Flutter development process.
 
@@ -823,14 +823,14 @@ If you are learning modern Flutter development or building production apps with 
 
 ## External Resources
 
-- [Dart and Flutter MCP Server Documentation](https://docs.flutter.dev/ai/mcp-server)
+- [How Flutter AI tools work](https://docs.flutter.dev/ai/tools)
 - [Flutter AI Development Guide](https://docs.flutter.dev/ai/get-started)
 - [Flutter AI Strategy for 2026](https://flutter.dev/blog/how-dart-and-flutter-are-thinking-about-ai-in-2026)`
   },
   {
     id: "flutter-clean-architecture-2026",
     title: "Flutter Clean Architecture in 2026: A Practical Guide for Real Apps",
-    summary: "Learn Flutter clean architecture step by step: layers, repository pattern, MVVM, Riverpod, folder structure, and testing practices for real apps.",
+    summary: "Keep widgets focused on displaying state, put UI logic in view models, and use repositories to manage data. These boundaries let you test each part of a Flutter app independently.",
     date: "August 24, 2026",
     readTime: "9 min read",
     tags: ["Flutter", "Clean Architecture", "Riverpod", "MVVM", "Repository Pattern"],
@@ -1308,7 +1308,7 @@ Test:
 - Checkout flow
 - API-backed features
 
-Flutter recommends testing architectural components individually and together, including services, repositories, ViewModels, and views.
+[Flutter's architecture recommendations](https://docs.flutter.dev/app-architecture/recommendations) advise testing architectural components individually and together, including services, repositories, ViewModels, and views.
 
 A repository abstraction also lets you inject fake implementations during tests.
 
@@ -1449,7 +1449,7 @@ If you are building a Flutter application and want an architecture designed arou
   {
     id: "add-ai-flutter-app-2026",
     title: "How to Add AI to a Flutter App in 2026",
-    summary: "Learn how to add AI to a Flutter app using Gemini, Firebase AI Logic, and Flutter AI Toolkit with a practical, architecture-first approach.",
+    summary: "Use the Firebase AI Logic SDK to call Gemini from Flutter. Keep model requests in a service so your widgets can handle loading, streamed responses, and errors.",
     date: "August 24, 2026",
     readTime: "10 min read",
     tags: ["Flutter", "AI Integration", "Gemini", "Firebase", "Riverpod"],
@@ -1531,7 +1531,7 @@ There are three practical routes for Flutter in 2026.
 
 ### Option 1: Firebase AI Logic
 
-Firebase AI Logic gives Flutter apps access to Gemini models through the \`firebase_ai\` package.
+[Firebase AI Logic](https://firebase.google.com/docs/ai-logic) gives Flutter apps access to Gemini models through the \`firebase_ai\` package.
 
 This route works well when you already use Firebase.
 
@@ -1966,7 +1966,7 @@ If you are planning an AI-powered Flutter app or MVP, [get in touch with Awais A
   {
     id: "flutter-state-management-2026",
     title: "Flutter State Management in 2026: setState vs Provider vs Riverpod vs BLoC",
-    summary: "Compare Flutter state management with setState, Provider, Riverpod, and BLoC. Learn which approach fits your app before development starts.",
+    summary: "Use setState for widget-local changes. When screens share state, choose Provider, Riverpod, or BLoC based on how you load data, test logic, and trace updates.",
     date: "August 24, 2026",
     readTime: "8 min read",
     tags: ["Flutter", "State Management", "Riverpod", "BLoC", "Provider"],
@@ -2001,7 +2001,7 @@ Examples include:
 
 Flutter uses a declarative UI model. When application state changes, Flutter rebuilds the relevant parts of the interface.
 
-Flutter's official documentation separates state broadly into **ephemeral state** and **application state**. Ephemeral state belongs to one widget or a small part of the interface. Application state is shared across multiple parts of the app.
+[Flutter's guide to state ownership](https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app) separates state broadly into **ephemeral state** and **application state**. Ephemeral state belongs to one widget or a small part of the interface. Application state is shared across multiple parts of the app.
 
 This distinction is important because a counter button and an e-commerce checkout flow should not require the same architecture.
 
@@ -2270,7 +2270,7 @@ If you are planning a Flutter app for your startup or business and want the arch
   {
     id: "build-ai-agent-flutter-app-2026",
     title: "How to Build an AI Agent App with Flutter in 2026",
-    summary: "Learn how to build an AI agent app with Flutter using tools, Gemini, Firebase AI Logic, function calling, and clean architecture.",
+    summary: "Give Gemini a set of tools and handle its function calls in your application. The Flutter UI can show the proposed action and ask the user to confirm before making a change.",
     date: "August 24, 2026",
     readTime: "12 min read",
     tags: ["Flutter", "AI Agents", "Gemini", "Firebase", "Tool Calling"],
@@ -2504,6 +2504,8 @@ final model = FirebaseAI.googleAI().generativeModel(
 Firebase's current documentation recommends App Check and remote configuration for production-oriented AI features.
 
 ## Step 4: Add Function Calling
+
+With [Gemini function calling](https://firebase.google.com/docs/ai-logic/function-calling), the model proposes a function and arguments. Your application validates them, runs the function, and returns the result.
 
 Function calling allows the AI to request actions.
 
@@ -2935,7 +2937,7 @@ If you are planning an AI-powered Flutter app or agent-based MVP, [get in touch 
 
 ## External Resources
 
-- [Flutter AI Documentation](https://docs.flutter.dev/ai/create-with-ai)
+- [Flutter AI Documentation](https://docs.flutter.dev/ai)
 - [Firebase AI Logic](https://firebase.google.com/docs/ai-logic)
 - [Google I/O 2026 AI Agent with Flutter Workshop](https://io.google/2026/explore/workshop-7)`
   }

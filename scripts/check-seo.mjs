@@ -10,7 +10,7 @@ for (const url of urls) {
   const html = read(file);
   assert.equal(html, read('dist/' + file), file);
   assert.ok(html.includes(`rel="canonical" href="${url.href}"`), file);
-  assert.equal([...html.matchAll(/<h1>/g)].length, 1, file);
+  assert.equal([...html.matchAll(/<h1(?:\s|>)/g)].length, 1, file);
   for (const [, asset] of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
     assert.ok(existsSync(asset.slice(1)), asset);
   }
@@ -26,3 +26,11 @@ for (const page of reachable) {
 }
 for (const url of urls) assert.ok(reachable.has(url.pathname), url.pathname);
 console.log(`Verified canonical URLs, static content and crawl paths for ${urls.length} sitemap pages.`);
+
+for (const pathname of ['', 'ur/']) {
+  const html = read(pathname + 'index.html');
+  assert.ok(html.includes(`<html lang="${pathname ? 'ur' : 'en'}"`));
+  for (const [language, path] of [['en', '/'], ['ur', '/ur/'], ['x-default', '/']]) {
+    assert.ok(html.includes(`hreflang="${language}" href="https://awaisahmd.me${path}"`));
+  }
+}

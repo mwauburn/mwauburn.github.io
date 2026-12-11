@@ -3,9 +3,7 @@ import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
-  Calendar,
   Clock,
-  Eye,
   Check,
   Send,
   BookOpen
@@ -202,6 +200,15 @@ function CodeBlock({ lang, code }: { lang: string; code: string }) {
         <code>{code}</code>
       </pre>
     </div>
+  );
+}
+
+export function ArticleByline({ date }: { date: string }) {
+  return (
+    <span>
+      By <a href="/#about" rel="author" className="underline">Awais Ahmad</a>
+      {' on '}<time dateTime={new Date(date + ' 00:00:00 UTC').toISOString().slice(0, 10)}>{date}</time>
+    </span>
   );
 }
 
@@ -414,15 +421,11 @@ export default function BlogPostPage({
             )}
           </h1>
 
+          <p className="mt-4 text-slate-600 dark:text-slate-300">{post.summary}</p>
           <div className="mt-6 flex flex-wrap items-center gap-4 font-mono text-xs font-semibold text-slate-500 dark:text-zinc-500">
-            <span className="flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-pink-500" /> {post.date}
-            </span>
+            <ArticleByline date={post.date} />
             <span className="flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 text-pink-500" /> {post.readTime}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Eye className="h-3.5 w-3.5 text-emerald-500" /> {post.views} views
             </span>
           </div>
 

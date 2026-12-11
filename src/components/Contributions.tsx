@@ -69,7 +69,18 @@ export default function Contributions({ language }: ContributionsProps) {
       setGithubStats(nextStats);
     };
 
-    loadGithubStats().catch(() => undefined);
+    const section = document.getElementById('code-and-contributions');
+    if (!section || !('IntersectionObserver' in window)) {
+      void loadGithubStats().catch(() => undefined);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void loadGithubStats().catch(() => undefined);
+    }, { rootMargin: '400px' });
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   const stats = [

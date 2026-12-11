@@ -14,8 +14,10 @@
  */
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ArticleBody } from '../src/components/BlogPostPage.tsx';
-import { blogPostsData } from '../src/data/portfolioData.ts';
+import { ArticleBody, ArticleByline } from '../src/components/BlogPostPage.tsx';
+import { blogPostsData, translations } from '../src/data/portfolioData.ts';
+import Hero from '../src/components/Hero.tsx';
+import { writeAgentResources } from './write-agent-resources.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -24,7 +26,7 @@ const SITE = 'https://awaisahmd.me';
 const SITE_NAME = 'Awais Ahmad Portfolio';
 const DEFAULT_TITLE = 'Awais Ahmad | Flutter & Mobile App Developer';
 const HOME_DESCRIPTION =
-  'Portfolio of Awais Ahmad — Flutter and mobile app developer building high-performance, AI-powered apps. Explore projects, articles, and get in touch.';
+  'Awais Ahmad is a Flutter and mobile app developer based in Pakistan, available for remote projects worldwide. Explore his apps, experience and Flutter guides.';
 
 // ---------------------------------------------------------------------------
 // Static routes: stub path -> SEO metadata
@@ -35,6 +37,12 @@ const STATIC_ROUTES = [
     title: DEFAULT_TITLE,
     description: HOME_DESCRIPTION,
     url: '/',
+  },
+  {
+    stub: 'ur/index.html',
+    title: 'اویس احمد | فلٹر اور موبائل ایپ ڈویلپر',
+    description: 'اویس احمد پاکستان میں مقیم موبائل ایپ ڈویلپر ہیں۔ ان کے فلٹر پروجیکٹس، تجربے اور تکنیکی مضامین دیکھیں یا کسی پروجیکٹ کے لیے رابطہ کریں۔',
+    url: '/ur/',
   },
   {
     stub: 'blog/index.html',
@@ -75,6 +83,7 @@ const STATIC_ROUTES = [
     description:
       'Shukar Daily is an offline-first Islamic gratitude journal and dhikr counter app by Awais Ahmad. Available on Google Play.',
     url: '/apps/shukar-daily/',
+    app: { name: 'Shukar Daily', category: 'LifestyleApplication', download: 'https://play.google.com/store/apps/details?id=com.shukrdaily.shukar_daily' },
     image: '/app-icons/shukar-daily.png',
   },
   {
@@ -83,6 +92,7 @@ const STATIC_ROUTES = [
     description:
       'Lumina scans cosmetic ingredients and analyzes skin safety in seconds. A Flutter app by Awais Ahmad.',
     url: '/apps/lumina/',
+    app: { name: 'Lumina', category: 'LifestyleApplication', download: 'https://play.google.com/store/apps/details?id=com.lumina.skincare' },
     image: '/app-icons/lumina.png',
   },
   {
@@ -119,7 +129,7 @@ const STATIC_ROUTES = [
 const escapeAttr = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function buildHeadTags({ title, description, url, stub, post, ogType = 'website', image }) {
+function buildHeadTags({ title, description, url, stub, post, app, ogType = 'website', image }) {
   const lines = [
     `<title>${escapeAttr(title)}</title>`,
     `<meta name="description" content="${escapeAttr(description)}" />`,
@@ -133,19 +143,28 @@ function buildHeadTags({ title, description, url, stub, post, ogType = 'website'
     `<meta name="twitter:title" content="${escapeAttr(title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(description)}" />`,
   ];
+  const isHome = stub === 'index.html' || stub === 'ur/index.html';
+  if (isHome) {
+    for (const [lang, pathname] of [['en', '/'], ['ur', '/ur/'], ['x-default', '/']]) {
+      lines.push(`<link rel="alternate" hreflang="${lang}" href="${SITE}${pathname}" />`);
+    }
+  }
   if (image) {
     lines.push(`<meta property="og:image" content="${escapeAttr(SITE + image)}" />`);
     lines.push(`<meta name="twitter:image" content="${escapeAttr(SITE + image)}" />`);
   }
   if (stub === '404.html') {
     lines.push('<meta name="robots" content="noindex" />');
-  } else if (post || url === '/') {
-    const author = { '@type': 'Person', name: 'Awais Ahmad', url: SITE + '/' };
+  } else if (post || isHome || app) {
+    const author = { '@type': 'Person', '@id': SITE + '/#author', name: 'Awais Ahmad', url: SITE + '/',
+      jobTitle: 'Mobile App Developer', sameAs: ['https://github.com/iawaisahmd', 'https://www.linkedin.com/in/iawaisahmd'] };
     const schema = post
-      ? { '@type': 'BlogPosting', headline: post.title, description, author,
+      ? { '@type': 'BlogPosting', headline: post.title, description, author, inLanguage: 'en',
           datePublished: new Date(post.date + ' 00:00:00 UTC').toISOString().slice(0, 10),
           image: SITE + image, mainEntityOfPage: SITE + url }
-      : { '@type': 'ProfilePage', url: SITE + '/', mainEntity: author };
+      : app ? { '@type': 'MobileApplication', name: app.name, operatingSystem: 'Android',
+          applicationCategory: app.category, description, url: SITE + url, downloadUrl: app.download, image: SITE + image }
+      : { '@type': 'ProfilePage', url: SITE + url, inLanguage: url === '/ur/' ? 'ur' : 'en', mainEntity: author };
     const json = JSON.stringify({ '@context': 'https://schema.org', ...schema }).replace(/</g, '\\u003c');
     lines.push(`<script type="application/ld+json">${json}</script>`);
   }
@@ -171,8 +190,19 @@ function injectMeta(templateHtml, meta, routes) {
   ).join('');
   const heading = meta.stub === '404.html' ? 'Page not found' : meta.post?.title ?? meta.title;
   const description = meta.stub === '404.html' ? 'Explore the portfolio using the links below.' : meta.description;
-  const article = meta.post ? renderToStaticMarkup(createElement(ArticleBody, { content: meta.post.content })) : '';
-  const body = `<main><h1>${escapeAttr(heading)}</h1><p>${escapeAttr(description)}</p>${article}<nav aria-label="Related pages"><ul>${navigation}</ul></nav></main>`;
+  const article = meta.post ? renderToStaticMarkup([
+    createElement(ArticleByline, { key: 'byline', date: meta.post.date }),
+    createElement(ArticleBody, { key: 'article', content: meta.post.content })
+  ]) : '';
+  const home = meta.stub === 'index.html' || meta.stub === 'ur/index.html';
+  const urdu = meta.url === '/ur/';
+  const language = urdu ? 'ur' : 'en';
+  const hero = home ? renderToStaticMarkup(createElement(Hero, { t: translations[language], language })) : '';
+  const switchLink = home ? (urdu ? '<a href="/" lang="en">English</a>' : '<a href="/ur/" lang="ur">اردو</a>') : '';
+  const urduNav = '<li><a href="/projects/">پروجیکٹس</a></li><li><a href="/blog/">تکنیکی مضامین</a></li><li><a href="/contact/">رابطہ کریں</a></li>';
+  if (urdu) html = html.replace('<html lang="en">', '<html lang="ur" dir="rtl">');
+  const storeLink = meta.app ? `<p><a href="${escapeAttr(meta.app.download)}">View ${escapeAttr(meta.app.name)} on Google Play</a></p>` : '';
+  const body = `<main>${hero || `<h1>${escapeAttr(heading)}</h1>`}<p>${escapeAttr(description)}</p>${article}${storeLink}${switchLink}<nav aria-label="${urdu ? 'متعلقہ صفحات' : 'Related pages'}"><ul>${urdu ? urduNav : navigation}</ul></nav></main>`;
   return html.replace(titleRegex, () => block).replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 }
 
@@ -202,6 +232,7 @@ async function main() {
   }));
 
   const routes = [...STATIC_ROUTES, ...blogRoutes];
+  writeAgentResources(routes, SITE);
   const written = [];
 
   for (const route of routes) {

@@ -18,9 +18,7 @@ export default function ShukarDailyDetail({ setCurrentPage, setActiveSection }: 
       appIcon={<img src="/app-icons/shukar-daily.png" alt="Shukar Daily app icon" className="h-full w-full object-cover rounded-2xl" />}
       theme="emerald"
       actions={[
-        { label: 'GitHub', href: 'https://github.com/iawaisahmd/shukar_daily', icon: 'github' },
         { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.shukrdaily.shukar_daily', icon: 'external' },
-        { label: 'Web Demo', href: 'https://shukardaily.awrs.me', icon: 'external' },
         { label: 'Privacy Policy', href: '/privacy/shukar-daily-privacy-policy.html', icon: 'privacy' }
       ]}
       specs={[

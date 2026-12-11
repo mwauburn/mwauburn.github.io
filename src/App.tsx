@@ -41,7 +41,7 @@ const PAGE_PATHS: Record<string, string> = {
 };
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>(() => document.documentElement.lang === 'ur' ? 'ur' : 'en');
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('theme');
@@ -51,6 +51,22 @@ export default function App() {
   });
   const [activeSection, setActiveSection] = useState<string>('home');
   const [currentPage, setCurrentPage] = useState<'portfolio' | 'blog' | 'projects' | 'contact' | 'terms' | 'privacy' | 'shukar-daily' | 'lumina' | 'packsavvy' | 'flutter-state-management' | 'flutter-clean-architecture' | 'add-ai-flutter-app' | 'build-ai-agent-flutter-app' | 'flutter-mcp-server'>('portfolio');
+
+  function switchLanguage(next: Language) {
+    if (currentPage === 'portfolio') {
+      window.location.assign((next === 'ur' ? '/ur/' : '/') + window.location.hash);
+      return;
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', next);
+    window.history.replaceState(null, '', url);
+    setLanguage(next);
+  }
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ur' ? 'rtl' : 'ltr';
+  }, [language]);
 
   // Apply dark class to <html> element whenever darkMode changes
   useEffect(() => {
@@ -170,8 +186,8 @@ export default function App() {
   // Sync URL when page changes (for clean shareable URLs)
   useEffect(() => {
     const targetPath = PAGE_PATHS[currentPage];
-    if (targetPath && window.location.pathname !== targetPath) {
-      window.history.pushState(null, '', targetPath);
+    if (targetPath && window.location.pathname.replace(/\/+$/, '') !== targetPath) {
+      window.history.pushState(null, '', targetPath + '/' + (language === 'ur' ? '?lang=ur' : ''));
     }
   }, [currentPage]);
 
@@ -267,7 +283,7 @@ export default function App() {
       {/* Dynamic Header */}
       <Header
         language={language}
-        setLanguage={setLanguage}
+        setLanguage={switchLanguage}
         darkMode={darkMode}
         setDarkMode={setDarkMode}
         activeSection={activeSection}

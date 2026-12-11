@@ -228,6 +228,9 @@ export default function Header({
             {/* Mobile Nav Drawer toggle */}
             <button
               id="mobile-menu-toggle-btn"
+              aria-label={language === 'ur' ? 'مینو' : 'Navigation menu'}
+              aria-expanded={isOpen}
+              aria-controls={isOpen ? 'mobile-menu-drawer' : undefined}
               onClick={() => setIsOpen(!isOpen)}
               className="flex md:hidden h-11 w-11 items-center justify-center rounded-2xl bg-white/80 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/60 shadow-sm text-slate-700 dark:text-slate-300 cursor-pointer"
             >

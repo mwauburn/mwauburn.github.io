@@ -4,7 +4,6 @@ import {
   Search,
   Calendar,
   Clock,
-  Eye,
   ArrowRight,
   X,
   BookOpen,
@@ -340,7 +339,6 @@ export default function Blog({ t, setCurrentPage, setActiveSection }: BlogProps)
                     <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400 font-semibold">
                       <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5 text-pink-500" /> {activePost.date}</span>
                       <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-pink-500" /> {activePost.readTime}</span>
-                      <span className="flex items-center gap-1.5"><Eye className="h-3.5 w-3.5 text-emerald-500" /> {activePost.views} views</span>
                     </div>
                     <h1 className="text-2xl md:text-4xl font-black tracking-tight leading-tight">{activePost.title}</h1>
                   </div>

@@ -80,7 +80,7 @@ export default function Hero({ t, language }: HeroProps) {
       <div className="relative max-w-4xl mx-auto px-4 md:px-8 text-center z-10 flex-grow flex flex-col items-center justify-center">
         {/* Sparkle Badge / Availability badge */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={false}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6 }}
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 shadow-sm text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 mb-8 cursor-pointer hover:border-pink-500/40 transition-colors"
@@ -96,7 +96,7 @@ export default function Hero({ t, language }: HeroProps) {
         {/* Header Greeting with Pink Underline */}
         <div className="flex flex-col items-center mb-1">
           <motion.span
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="text-xs font-mono font-bold tracking-[0.25em] text-slate-400 dark:text-slate-500 uppercase"
@@ -104,7 +104,7 @@ export default function Hero({ t, language }: HeroProps) {
             {isUrdu ? "سلام، میں ہوں" : "HI, I'M"}
           </motion.span>
           <motion.div
-            initial={{ width: 0 }}
+            initial={false}
             animate={{ width: 24 }}
             transition={{ delay: 0.3, duration: 0.5 }}
             className="h-0.5 bg-pink-500 rounded-full mt-2"
@@ -113,7 +113,7 @@ export default function Hero({ t, language }: HeroProps) {
 
         {/* Big Name Title with Pink Gradient (Same to Same as awrs.me) */}
         <motion.h1
-          initial={{ opacity: 0, y: 15 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
           className={`text-6xl md:text-8xl lg:text-9xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#ba375d] via-[#d04f77] to-[#e87799] select-none leading-[1.05] pb-2 mb-4 ${
@@ -125,7 +125,7 @@ export default function Hero({ t, language }: HeroProps) {
 
         {/* Subtitle / Role Description */}
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className={`text-base md:text-lg font-medium text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed mb-10 ${
@@ -137,7 +137,7 @@ export default function Hero({ t, language }: HeroProps) {
 
         {/* Interactive CTA Controls */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"

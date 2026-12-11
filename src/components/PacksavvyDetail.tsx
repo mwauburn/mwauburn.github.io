@@ -18,8 +18,6 @@ export default function PacksavvyDetail({ setCurrentPage, setActiveSection }: Pa
       appIcon={<img src="/app-icons/packsavvy.png" alt="PackPrep app icon" className="h-full w-full object-cover rounded-2xl" />}
       theme="indigo"
       actions={[
-        { label: 'GitHub', href: 'https://github.com/iawaisahmd/packsavvy', icon: 'github' },
-        { label: 'Web Demo', href: 'https://packsavvy.awrs.me', icon: 'external' },
         { label: 'Privacy Policy', href: '/privacy/packprep-privacy-policy.html', icon: 'privacy' }
       ]}
       specs={[

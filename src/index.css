@@ -29,3 +29,10 @@
 .hover-pause:hover .animate-marquee-right {
   animation-play-state: paused;
 }
+
+
+/* Defer layout of the long, below-the-fold portfolio sections until they approach the viewport. */
+#experience, #skills, #achievements, #code-and-contributions {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 720px;
+}
