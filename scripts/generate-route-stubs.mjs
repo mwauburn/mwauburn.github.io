@@ -97,6 +97,13 @@ const STATIC_ROUTES = [
     image: '/app-icons/lumina.png',
   },
   {
+    stub: path.join('apps', 'bluetooth-chat', 'index.html'),
+    title: 'Bluetooth Chat - Offline Chat | Awais Ahmad',
+    description: 'Chat with nearby phones over Bluetooth. Share messages, photos, and voice notes in one-to-one and group conversations without internet access.',
+    url: '/apps/bluetooth-chat/',
+    image: '/app-icons/bluetooth-chat.jpg',
+  },
+  {
     // PackPrep page (canonical URL used by the app itself)
     stub: path.join('apps', 'packprep', 'index.html'),
     title: 'PackPrep — Travel Packing List & Trip Planning App | Awais Ahmad',

@@ -29,6 +29,7 @@ import {
   Plus,
   Bell
 } from 'lucide-react';
+import { bluetoothChat, bluetoothScreenshots } from '../data/bluetoothChat';
 import { TranslationDict } from '../types';
 
 interface ProjectsGalleryProps {
@@ -53,9 +54,10 @@ interface GalleryProject {
   demo?: string;
 }
 
-const VISIBLE_PROJECT_IDS = ['shukar-daily', 'lumina', 'packsavvy'];
+const VISIBLE_PROJECT_IDS = ['shukar-daily', 'lumina', 'packsavvy', 'bluetooth-chat'];
 
 const APP_SCREENSHOTS: Record<string, string[]> = {
+  'bluetooth-chat': bluetoothScreenshots.slice(0, 3).map(screen => screen.src),
   'shukar-daily': [
     '/screens/shukar_01.png',
     '/screens/shukar_02.png',
@@ -74,6 +76,7 @@ const APP_SCREENSHOTS: Record<string, string[]> = {
 };
 
 const SCREEN_THEME: Record<string, string> = {
+  'bluetooth-chat': 'from-[#0c354d] to-[#071521] border-sky-500/30',
   'shukar-daily': 'from-[#041a14] to-[#010a08] border-emerald-500/30 shadow-[0_20px_50px_rgba(4,47,46,0.4)]',
   lumina: 'from-[#1c1303] to-[#080501] border-amber-500/30 shadow-[0_20px_50px_rgba(245,158,11,0.25)]',
   packsavvy: 'from-[#18112e] to-[#080512] border-indigo-500/30 shadow-[0_20px_50px_rgba(99,102,241,0.25)]'
@@ -121,6 +124,11 @@ const GALLERY_PROJECTS: GalleryProject[] = [
     accentColor: 'indigo-500',
     github: 'https://github.com/iawaisahmd/packsavvy',
     demo: 'https://packsavvy.awrs.me'
+  },
+  {
+    ...bluetoothChat,
+    taglineUr: 'انٹرنیٹ کے بغیر بلوٹوتھ پر قریبی لوگوں سے بات کریں، تصاویر بھیجیں اور صوتی پیغامات شیئر کریں۔',
+    gradient: bluetoothChat.image
   },
   {
     id: 'navix',
@@ -310,7 +318,7 @@ export default function ProjectsGallery({ t, language, setCurrentPage, setActive
   const isUrdu = language === 'ur';
 
   const openProject = (projectId: string) => {
-    if (projectId === 'shukar-daily' || projectId === 'lumina' || projectId === 'packsavvy') {
+    if (VISIBLE_PROJECT_IDS.includes(projectId)) {
       setCurrentPage(projectId);
       window.history.pushState(null, '', `/apps/${projectId}`);
       window.scrollTo(0, 0);
@@ -329,9 +337,11 @@ export default function ProjectsGallery({ t, language, setCurrentPage, setActive
 
   const getProjectIcon = (id: string) => {
     switch (id) {
-      case 'shukar-daily': return <Heart className="h-5 w-5 text-emerald-500 animate-pulse" />;
-      case 'lumina': return <Sparkles className="h-5 w-5 text-amber-500 animate-pulse" />;
-      case 'packsavvy': return <ShoppingBag className="h-5 w-5 text-indigo-500" />;
+      case 'bluetooth-chat': return <img src="/app-icons/bluetooth-chat.jpg" alt="" className="h-full w-full rounded-xl" />;
+      case 'shukar-daily':
+      case 'lumina':
+      case 'packsavvy':
+        return <img src={`/app-icons/${id}.png`} alt="" className="h-full w-full object-cover rounded-xl" />;
       case 'navix': return <Sparkles className="h-5 w-5 text-pink-500" />;
       case 'healog': return <Activity className="h-5 w-5 text-purple-500" />;
       case 'sire': return <ShoppingBag className="h-5 w-5 text-rose-500" />;
@@ -1088,8 +1098,7 @@ export default function ProjectsGallery({ t, language, setCurrentPage, setActive
                           <Github className="h-3.5 w-3.5" />
                         </a>
                       )}
-                      {project.demo && (
-                        (project.id === 'shukar-daily' || project.id === 'lumina' || project.id === 'packsavvy') ? (
+                      {VISIBLE_PROJECT_IDS.includes(project.id) ? (
                           <button
                             onClick={(event) => {
                               event.stopPropagation();
@@ -1100,7 +1109,7 @@ export default function ProjectsGallery({ t, language, setCurrentPage, setActive
                             <span>{isUrdu ? "تفصیلات" : "Details"}</span>
                             <ExternalLink className="h-3 w-3" />
                           </button>
-                        ) : (
+                        ) : project.demo && (
                           <a
                             href={project.demo}
                             target="_blank"
@@ -1111,8 +1120,7 @@ export default function ProjectsGallery({ t, language, setCurrentPage, setActive
                             <span>{isUrdu ? "کھولیں" : "Open"}</span>
                             <ExternalLink className="h-3 w-3" />
                           </a>
-                        )
-                      )}
+                        )}
                     </div>
                   </div>
 

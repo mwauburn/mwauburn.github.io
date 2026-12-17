@@ -14,6 +14,7 @@
 
 - [Shukar Daily — Islamic Gratitude Journal & Counter App](https://awaisahmd.me/apps/shukar-daily/): Shukar Daily is an offline-first Islamic gratitude journal and dhikr counter app by Awais Ahmad. Available on Google Play.
 - [Lumina — Cosmetic Ingredient Scanner & Skin Safety App](https://awaisahmd.me/apps/lumina/): Lumina scans cosmetic ingredients and analyzes skin safety in seconds. A Flutter app by Awais Ahmad.
+- [Bluetooth Chat - Offline Chat](https://awaisahmd.me/apps/bluetooth-chat/): Chat with nearby phones over Bluetooth. Share messages, photos, and voice notes in one-to-one and group conversations without internet access.
 - [PackPrep — Travel Packing List & Trip Planning App](https://awaisahmd.me/apps/packprep/): PackPrep builds smart travel packing lists and plans trips with ease. A Flutter app by Awais Ahmad.
 
 ## Articles in Markdown

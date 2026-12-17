@@ -1,4 +1,4 @@
-import { Sparkles, Smartphone, Code2, Camera, Database, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import AppDetailTemplate from './AppDetailTemplate';
 import { TranslationDict } from '../types';
 
@@ -38,11 +38,11 @@ export default function LuminaDetail({ setCurrentPage, setActiveSection }: Lumin
         'Clean skin-focused interface for quick decisions'
       ]}
       tech={[
-        { name: 'Flutter', icon: <Smartphone className="h-7 w-7" /> },
-        { name: 'Dart', icon: <Code2 className="h-7 w-7" /> },
-        { name: 'ML Kit', icon: <Camera className="h-7 w-7" /> },
-        { name: 'Gemini', icon: <Sparkles className="h-7 w-7" /> },
-        { name: 'Hive DB', icon: <Database className="h-7 w-7" /> },
+        { name: 'Flutter' },
+        { name: 'Dart' },
+        { name: 'ML Kit' },
+        { name: 'Gemini' },
+        { name: 'Hive DB' },
         { name: 'Search', icon: <Search className="h-7 w-7" /> }
       ]}
       stats={[

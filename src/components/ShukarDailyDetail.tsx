@@ -1,4 +1,4 @@
-import { Smartphone, Code2, Database, Bell, BookOpen } from 'lucide-react';
+import { Bell, BookOpen } from 'lucide-react';
 import AppDetailTemplate from './AppDetailTemplate';
 import { TranslationDict } from '../types';
 
@@ -38,9 +38,9 @@ export default function ShukarDailyDetail({ setCurrentPage, setActiveSection }: 
         'Clean spiritual interface built for calm repeated use'
       ]}
       tech={[
-        { name: 'Flutter', icon: <Smartphone className="h-7 w-7" /> },
-        { name: 'Dart', icon: <Code2 className="h-7 w-7" /> },
-        { name: 'Hive DB', icon: <Database className="h-7 w-7" /> },
+        { name: 'Flutter' },
+        { name: 'Dart' },
+        { name: 'Hive DB' },
         { name: 'Provider', icon: <BookOpen className="h-7 w-7" /> },
         { name: 'Notifications', icon: <Bell className="h-7 w-7" /> }
       ]}

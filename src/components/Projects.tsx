@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { ExternalLink, Github, Sparkles, Check, X, ArrowUpRight, Award, Flame, Star, Search, MapPin, Compass, AlertCircle, ShoppingBag, CloudRain, Shield, PhoneCall, BarChart2, Plus, Calendar, Moon, Heart, Share2, BookOpen, Bell } from 'lucide-react';
+import { bluetoothScreenshots } from '../data/bluetoothChat';
+import { ExternalLink, Github, Check, X, ArrowUpRight, Award, Flame, Star, Search, MapPin, Compass, AlertCircle, ShoppingBag, CloudRain, Shield, PhoneCall, BarChart2, Plus, Calendar, Moon, Share2, BookOpen, Bell } from 'lucide-react';
 import { Project, TranslationDict } from '../types';
 import { projectsData } from '../data/portfolioData';
 
@@ -11,6 +12,7 @@ interface ProjectsProps {
 }
 
 const APP_SCREENSHOTS: Record<string, string[]> = {
+  'bluetooth-chat': bluetoothScreenshots.slice(0, 3).map(screen => screen.src),
   'shukar-daily': [
     '/screens/shukar_01.png',
     '/screens/shukar_02.png',
@@ -33,6 +35,7 @@ const APP_SCREENSHOTS: Record<string, string[]> = {
 };
 
 const SCREEN_THEME: Record<string, string> = {
+  'bluetooth-chat': 'from-[#0c354d] to-[#071521] border-sky-500/30',
   'shukar-daily': 'from-[#041a14] to-[#010a08] border-emerald-500/30 shadow-[0_20px_50px_rgba(4,47,46,0.4)]',
   lumina: 'from-[#1c1303] to-[#080501] border-amber-500/30 shadow-[0_20px_50px_rgba(245,158,11,0.25)]',
   packsavvy: 'from-[#18112e] to-[#080512] border-indigo-500/30 shadow-[0_20px_50px_rgba(99,102,241,0.25)]'
@@ -44,7 +47,7 @@ export default function Projects({ t, language, setCurrentPage }: ProjectsProps)
   const isUrdu = language === 'ur';
 
   const openProject = (project: Project) => {
-    if ((project.id === 'shukar-daily' || project.id === 'lumina' || project.id === 'packsavvy') && setCurrentPage) {
+    if ((project.id === 'shukar-daily' || project.id === 'lumina' || project.id === 'packsavvy' || project.id === 'bluetooth-chat') && setCurrentPage) {
       setCurrentPage(project.id);
       window.history.pushState(null, '', `/apps/${project.id}`);
       window.scrollTo(0, 0);
@@ -55,15 +58,19 @@ export default function Projects({ t, language, setCurrentPage }: ProjectsProps)
   };
 
   // State to track window width for responsive horizontal translation
-  const [windowWidth, setWindowWidth] = useState(1200);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [scrollDistance, setScrollDistance] = useState(0);
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setWindowWidth(window.innerWidth);
-      const handleResize = () => setWindowWidth(window.innerWidth);
-      window.addEventListener('resize', handleResize);
-      return () => window.removeEventListener('resize', handleResize);
-    }
+    const track = trackRef.current;
+    const viewport = track?.parentElement;
+    if (!track || !viewport) return;
+    const measure = () => setScrollDistance(Math.max(0, track.offsetWidth - viewport.clientWidth));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    observer.observe(viewport);
+    return () => observer.disconnect();
   }, []);
 
   // Framer Motion scroll hook
@@ -71,25 +78,16 @@ export default function Projects({ t, language, setCurrentPage }: ProjectsProps)
     target: containerRef,
   });
 
-  // Calculate horizontal translation range based on window size
-  const getXRange = () => {
-    if (windowWidth < 640) return ["0vw", "-175vw"]; // Mobile (wider scroll range)
-    if (windowWidth < 768) return ["0vw", "-155vw"];
-    if (windowWidth < 1024) return ["0vw", "-110vw"];
-    return ["0px", "-1050px"]; // Desktop
-  };
-
-  const x = useTransform(scrollYProgress, [0, 1], getXRange());
+  const x = useTransform(scrollYProgress, [0, 1], [0, -scrollDistance]);
 
   // Helper to map project id to visual decoration icon
   const getProjectIcon = (id: string) => {
     switch (id) {
+      case 'bluetooth-chat': return <img src="/app-icons/bluetooth-chat.jpg" alt="" className="h-full w-full rounded-xl" />;
       case 'shukar-daily':
-        return <Heart className="h-5 w-5 text-emerald-500 animate-pulse" />;
       case 'lumina':
-        return <Sparkles className="h-5 w-5 text-amber-500 animate-pulse" />;
       case 'packsavvy':
-        return <ShoppingBag className="h-5 w-5 text-indigo-500" />;
+        return <img src={`/app-icons/${id}.png`} alt="" className="h-full w-full object-cover rounded-xl" />;
       default:
         return <Star className="h-5 w-5 text-indigo-500" />;
     }
@@ -377,6 +375,7 @@ export default function Projects({ t, language, setCurrentPage }: ProjectsProps)
         {/* Horizontal scroll track */}
         <div className="overflow-hidden w-full relative z-10">
           <motion.div
+            ref={trackRef}
             style={{ x }}
             className="flex gap-8 px-6 md:px-16 lg:px-24 w-max items-center py-4"
           >
@@ -464,7 +463,7 @@ export default function Projects({ t, language, setCurrentPage }: ProjectsProps)
               style={{ width: useTransform(scrollYProgress, [0, 1], ["0%", "100%"]) }}
             />
           </div>
-          <span className="font-mono text-[9px] text-slate-500 dark:text-zinc-500 font-bold tracking-wider">03</span>
+          <span className="font-mono text-[9px] text-slate-500 dark:text-zinc-500 font-bold tracking-wider">{String(projectsData.length).padStart(2, '0')}</span>
         </div>
       </div>
 

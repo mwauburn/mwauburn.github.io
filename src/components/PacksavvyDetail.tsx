@@ -1,4 +1,4 @@
-import { ShoppingBag, Smartphone, Code2, Database, Camera, CloudRain } from 'lucide-react';
+import { ShoppingBag, Camera, CloudRain } from 'lucide-react';
 import AppDetailTemplate from './AppDetailTemplate';
 import { TranslationDict } from '../types';
 
@@ -37,10 +37,10 @@ export default function PacksavvyDetail({ setCurrentPage, setActiveSection }: Pa
         'Local-first trip data with fast offline access'
       ]}
       tech={[
-        { name: 'Flutter', icon: <Smartphone className="h-7 w-7" /> },
-        { name: 'Dart', icon: <Code2 className="h-7 w-7" /> },
+        { name: 'Flutter' },
+        { name: 'Dart' },
         { name: 'Provider', icon: <ShoppingBag className="h-7 w-7" /> },
-        { name: 'SQLite', icon: <Database className="h-7 w-7" /> },
+        { name: 'SQLite' },
         { name: 'Image Picker', icon: <Camera className="h-7 w-7" /> },
         { name: 'Weather', icon: <CloudRain className="h-7 w-7" /> }
       ]}

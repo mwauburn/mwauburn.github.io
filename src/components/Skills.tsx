@@ -1,3 +1,4 @@
+import { techLogos } from '../data/techLogos';
 import { motion } from 'motion/react';
 import { TranslationDict } from '../types';
 
@@ -25,9 +26,9 @@ export default function Skills({ t, language }: SkillsProps) {
   // Symmetrical flat list matching the rows and grid of the reference image exactly
   const skillsList = [
     // Row 1
-    { name: 'Flutter', icon: devicon('flutter'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(71,197,251,0.25)] hover:border-sky-500/40' },
-    { name: 'Dart', icon: devicon('dart'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(0,196,255,0.25)] hover:border-cyan-400/40' },
-    { name: 'Kotlin', icon: devicon('kotlin'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(225,112,0,0.2)] hover:border-purple-500/40' },
+    { name: 'Flutter', icon: techLogos.Flutter, hoverGlow: 'hover:shadow-[0_0_24px_rgba(71,197,251,0.25)] hover:border-sky-500/40' },
+    { name: 'Dart', icon: techLogos.Dart, hoverGlow: 'hover:shadow-[0_0_24px_rgba(0,196,255,0.25)] hover:border-cyan-400/40' },
+    { name: 'Kotlin', icon: techLogos.Kotlin, hoverGlow: 'hover:shadow-[0_0_24px_rgba(225,112,0,0.2)] hover:border-purple-500/40' },
     { name: 'Java', icon: devicon('java'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(0,115,183,0.25)] hover:border-blue-500/40' },
     { name: 'Swift', icon: devicon('swift'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(240,81,56,0.25)] hover:border-orange-500/40' },
     { name: 'SwiftUI', icon: devicon('xcode'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(19,185,253,0.25)] hover:border-sky-400/40' },
@@ -46,7 +47,7 @@ export default function Skills({ t, language }: SkillsProps) {
     { name: 'Docker', icon: devicon('docker'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(36,150,237,0.25)] hover:border-sky-400/40' },
     { name: 'Ollama', icon: 'https://cdn.simpleicons.org/ollama/111827', iconClass: 'dark:invert', hoverGlow: 'hover:shadow-[0_0_24px_rgba(255,255,255,0.15)] hover:border-zinc-700/40' },
     { name: 'Figma', icon: devicon('figma'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(242,78,30,0.25)] hover:border-rose-500/40' },
-    { name: 'Firebase', icon: devicon('firebase'), hoverGlow: 'hover:shadow-[0_0_24px_rgba(255,145,0,0.25)] hover:border-amber-500/40' }
+    { name: 'Firebase', icon: techLogos.Firebase, hoverGlow: 'hover:shadow-[0_0_24px_rgba(255,145,0,0.25)] hover:border-amber-500/40' }
   ];
 
   const containerVariants = {

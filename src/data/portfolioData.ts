@@ -1,3 +1,4 @@
+import { bluetoothChat } from './bluetoothChat';
 import { Project, BlogPost, TranslationDict } from '../types';
 
 export const translations: Record<'en' | 'ur', TranslationDict> = {
@@ -212,7 +213,8 @@ export const projectsData: Project[] = [
       github: "https://github.com/iawaisahmd/packsavvy",
       demo: "https://packsavvy.awrs.me"
     }
-  }
+  },
+  bluetoothChat
 ];
 
 export const blogPostsData: BlogPost[] = [

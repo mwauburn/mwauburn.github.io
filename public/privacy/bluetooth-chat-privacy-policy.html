@@ -1,0 +1,165 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy - Bluetooth Chat - Offline Chat</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --ink: #111827;
+      --muted: #64748b;
+      --soft: #94a3b8;
+      --line: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --shadow: 0 24px 70px -45px rgba(15, 23, 42, 0.55);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #030712;
+        --panel: rgba(15, 23, 42, 0.86);
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --soft: #94a3b8;
+        --line: rgba(148, 163, 184, 0.18);
+        --accent: #818cf8;
+        --accent-2: #38bdf8;
+        --accent-soft: rgba(129, 140, 248, 0.16);
+        --shadow: 0 24px 70px -35px rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(760px 460px at 18% -8%, rgba(79, 70, 229, 0.18), transparent 62%),
+        radial-gradient(620px 420px at 92% 4%, rgba(14, 165, 233, 0.16), transparent 60%),
+        linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 94%, #0f172a 6%));
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 72px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 56px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; font-weight: 800; }
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      font-size: 12px;
+      letter-spacing: -0.04em;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 80%, transparent);
+      padding: 9px 14px;
+      border-radius: 999px;
+    }
+
+    .hero { padding: 32px 0 34px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); font-size: 10px; font-weight: 900; letter-spacing: .32em; text-transform: uppercase; margin-bottom: 16px; }
+    h1 { margin: 0; max-width: 840px; font-size: clamp(42px, 7vw, 82px); line-height: .98; letter-spacing: -0.05em; font-weight: 950; }
+    .lead { max-width: 720px; margin: 22px 0 0; color: var(--muted); font-size: clamp(15px, 2vw, 18px); }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 0; }
+    .meta div, .card, .contact {
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .meta div { padding: 16px; }
+    .meta span { display: block; color: var(--soft); font-size: 10px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+    .meta strong { display: block; margin-top: 4px; font-size: 14px; }
+
+    main { display: grid; gap: 18px; margin-top: 34px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { padding: 26px; }
+    h2 { margin: 0 0 14px; font-size: 20px; letter-spacing: -0.02em; }
+    p { margin: 0 0 13px; color: var(--muted); }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    li { margin: 8px 0; }
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+    }
+    .contact { margin-top: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .contact p { margin: 0; }
+    .email { color: var(--accent); font-weight: 900; text-decoration: none; white-space: nowrap; }
+    footer { color: var(--soft); font-size: 12px; text-align: center; margin-top: 38px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 24px, 1040px); padding-top: 24px; }
+      .nav, .contact { align-items: flex-start; flex-direction: column; }
+      .meta, .grid { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="Project navigation">
+      <div class="brand"><img class="mark" src="/app-icons/bluetooth-chat.jpg" alt="" /><span>Bluetooth Chat - Offline Chat</span></div>
+      <a href="/apps/bluetooth-chat/">Back to the app</a>
+    </nav>
+    <header class="hero">
+      <h1>Privacy Policy</h1>
+      <p class="lead">Bluetooth Chat - Offline Chat lets nearby people exchange messages and media over Bluetooth. Each participant keeps a copy on their device.</p>
+      <div class="meta">
+        <div><span>App version</span><strong>1.0.0</strong></div>
+        <div><span>Last updated</span><strong>December 17, 2026</strong></div>
+        <div><span>Developer</span><strong>Awais Ahmad</strong></div>
+      </div>
+    </header>
+    <main>
+      <section class="card notice">
+        <h2>Who can see your messages?</h2>
+        <p>When you request a chat, the other phone receives your display name and a random identifier created for your installation. In a one-to-one chat, the two phones exchange messages directly. In a group, the host phone can read messages and relays them to connected members along with the sender's name. Participants receive any photos, audio, or voice notes you share with them.</p>
+      </section>
+      <section class="card">
+        <h2>What stays on your phone</h2>
+        <p>The app stores your profile, avatar, settings, conversations, group membership, message times and receipts, and copies of shared media. Chat history and attachments are kept in the app's private storage. The app does not add its own encryption to those files. Your device's screen lock helps protect access to them.</p>
+        <p>When online, the app registers the history filename with Google Firebase under an anonymous ID. Your messages and attachments stay on the participating phones.</p>
+      </section>
+      <section class="card">
+        <h2>Bluetooth, photos, and microphone permissions</h2>
+        <p>Nearby device permissions let the app find, advertise to, and connect with other phones. Older Android versions may require location permission for Bluetooth scanning. GPS coordinates are not sent in chats.</p>
+        <p>The camera and photo picker let you choose a picture to share. The microphone records voice notes when you choose that feature. You can review media before sending and change permissions in your phone's settings.</p>
+      </section>
+      <section class="card">
+        <h2>How to delete your data</h2>
+        <p>Disconnect an active session first. To remove one conversation, open its chat information and choose <strong>Delete local chat</strong>. To remove all conversations on this phone, choose <strong>Clear chat history</strong> in Settings. Media still used by another saved conversation stays until that conversation is deleted.</p>
+        <p>Clearing chat history keeps your profile and settings. Clearing app storage removes those local preferences too. Neither action erases another participant's copy or requests deletion of the Firebase registration. For questions or requests about that registration, contact the developer below.</p>
+      </section>
+      <section class="card">
+        <h2>Browser demo</h2>
+        <p>The web demo uses sample conversations and saves its history and attachments in your browser. Clearing site data removes those local copies.</p>
+      </section>
+      <section class="contact">
+        <div><h2>Privacy contact</h2><p>For privacy questions or a deletion request, email Awais Ahmad.</p></div>
+        <a class="email" href="mailto:leonicxapp@gmail.com">leonicxapp@gmail.com</a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

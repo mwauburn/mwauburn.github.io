@@ -21,6 +21,7 @@ import ContextMenu from './components/ContextMenu';
 import TermsOfUse from './components/TermsOfUse';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import ShukarDailyDetail from './components/ShukarDailyDetail';
+import BluetoothChatDetail from './components/BluetoothChatDetail';
 import LuminaDetail from './components/LuminaDetail';
 import PacksavvyDetail from './components/PacksavvyDetail';
 
@@ -32,6 +33,7 @@ const PAGE_PATHS: Record<string, string> = {
   privacy: '/privacy',
   'shukar-daily': '/apps/shukar-daily',
   lumina: '/apps/lumina',
+  'bluetooth-chat': '/apps/bluetooth-chat',
   packsavvy: '/apps/packprep',
   'flutter-state-management': '/blog/flutter-state-management-2026',
   'flutter-clean-architecture': '/blog/flutter-clean-architecture-2026',
@@ -50,7 +52,7 @@ export default function App() {
     return true; // Default dark theme
   });
   const [activeSection, setActiveSection] = useState<string>('home');
-  const [currentPage, setCurrentPage] = useState<'portfolio' | 'blog' | 'projects' | 'contact' | 'terms' | 'privacy' | 'shukar-daily' | 'lumina' | 'packsavvy' | 'flutter-state-management' | 'flutter-clean-architecture' | 'add-ai-flutter-app' | 'build-ai-agent-flutter-app' | 'flutter-mcp-server'>('portfolio');
+  const [currentPage, setCurrentPage] = useState<'portfolio' | 'blog' | 'projects' | 'contact' | 'terms' | 'privacy' | 'shukar-daily' | 'lumina' | 'packsavvy' | 'bluetooth-chat' | 'flutter-state-management' | 'flutter-clean-architecture' | 'add-ai-flutter-app' | 'build-ai-agent-flutter-app' | 'flutter-mcp-server'>('portfolio');
 
   function switchLanguage(next: Language) {
     if (currentPage === 'portfolio') {
@@ -147,6 +149,10 @@ export default function App() {
         setCurrentPage('shukar-daily');
         setActiveSection('shukar-daily');
         window.scrollTo(0, 0);
+      } else if (hash === '#bluetooth-chat' || pathname === PAGE_PATHS['bluetooth-chat']) {
+        setCurrentPage('bluetooth-chat');
+        setActiveSection('projects');
+        window.scrollTo(0, 0);
       } else if (hash === '#lumina' || pathname === '/lumina' || pathname.endsWith('/apps/lumina') || pathname.endsWith('/lumina')) {
         setCurrentPage('lumina');
         setActiveSection('lumina');
@@ -239,7 +245,7 @@ export default function App() {
       setActiveSection('projects');
       return;
     }
-    if (currentPage === 'packsavvy') {
+    if (currentPage === 'packsavvy' || currentPage === 'bluetooth-chat') {
       setActiveSection('projects');
       return;
     }
@@ -395,6 +401,8 @@ export default function App() {
             setCurrentPage={setCurrentPage}
             setActiveSection={setActiveSection}
           />
+        ) : currentPage === 'bluetooth-chat' ? (
+          <BluetoothChatDetail setCurrentPage={setCurrentPage} setActiveSection={setActiveSection} />
         ) : currentPage === 'packsavvy' ? (
           <PacksavvyDetail
             t={t}

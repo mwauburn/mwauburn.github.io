@@ -1,3 +1,4 @@
+import { techLogos } from '../data/techLogos';
 import { ReactNode, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -36,11 +37,11 @@ interface AppDetailTemplateProps {
   actions: DetailAction[];
   specs: Array<[string, string]>;
   features: string[];
-  tech: Array<{ name: string; icon: ReactNode }>;
+  tech: Array<{ name: string; icon?: ReactNode }>;
   stats: DetailStat[];
   screenshots: DetailScreenshot[];
-  privacyHref: string;
-  privacyText: string;
+  privacyHref?: string;
+  privacyText?: string;
   setCurrentPage: (page: any) => void;
   setActiveSection: (sec: string) => void;
 }
@@ -217,7 +218,9 @@ export default function AppDetailTemplate({
           <div className="flex flex-wrap justify-center gap-4">
             {tech.map((item) => (
               <div key={item.name} className="min-w-24 bg-white/80 dark:bg-zinc-950/60 border border-slate-200 dark:border-zinc-900/80 rounded-2xl p-5 flex flex-col items-center gap-3 shadow-xs">
-                <div className={colors.text}>{item.icon}</div>
+                {item.icon ? <div className={colors.text}>{item.icon}</div> : (
+                  <img src={techLogos[item.name]} alt="" className="h-9 w-9 object-contain" />
+                )}
                 <span className="text-sm font-bold text-slate-800 dark:text-zinc-200">{item.name}</span>
               </div>
             ))}
@@ -252,12 +255,14 @@ export default function AppDetailTemplate({
               />
 
               <button
+                aria-label="Previous screenshot"
                 onClick={() => setActiveScreenshot(previousScreenshot)}
                 className="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-white/90 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 shadow-lg"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
+                aria-label="Next screenshot"
                 onClick={() => setActiveScreenshot(nextScreenshot)}
                 className="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-white/90 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 shadow-lg"
               >
@@ -294,6 +299,7 @@ export default function AppDetailTemplate({
               {screenshots.map((_, index) => (
                 <button
                   key={index}
+                  aria-label={screenshots[index].title}
                   onClick={() => setActiveScreenshot(index)}
                   className={`h-1.5 rounded-full transition-all ${index === activeScreenshot ? `w-7 ${colors.dot}` : 'w-1.5 bg-slate-300 dark:bg-zinc-800'}`}
                 />
@@ -302,7 +308,7 @@ export default function AppDetailTemplate({
           </div>
         </section>
 
-        <a
+        {privacyHref && <a
           href={privacyHref}
           target="_blank"
           rel="noopener noreferrer"
@@ -316,7 +322,7 @@ export default function AppDetailTemplate({
             </span>
           </span>
           <ExternalLink className="h-4 w-4" />
-        </a>
+        </a>}
       </div>
     </div>
   );
