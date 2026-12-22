@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" sizes="512x512" href="/leo.png" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy - Notify - Notification Alert</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --ink: #111827;
+      --muted: #64748b;
+      --soft: #94a3b8;
+      --line: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-2: #0ea5e9;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --shadow: 0 24px 70px -45px rgba(15, 23, 42, 0.55);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #030712;
+        --panel: rgba(15, 23, 42, 0.86);
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --soft: #94a3b8;
+        --line: rgba(148, 163, 184, 0.18);
+        --accent: #818cf8;
+        --accent-2: #38bdf8;
+        --accent-soft: rgba(129, 140, 248, 0.16);
+        --shadow: 0 24px 70px -35px rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(760px 460px at 18% -8%, rgba(79, 70, 229, 0.18), transparent 62%),
+        radial-gradient(620px 420px at 92% 4%, rgba(14, 165, 233, 0.16), transparent 60%),
+        linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 94%, #0f172a 6%));
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 72px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 56px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; font-weight: 800; }
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      font-size: 12px;
+      letter-spacing: -0.04em;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 80%, transparent);
+      padding: 9px 14px;
+      border-radius: 999px;
+    }
+
+    .hero { padding: 32px 0 34px; border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--accent); font-size: 10px; font-weight: 900; letter-spacing: .32em; text-transform: uppercase; margin-bottom: 16px; }
+    h1 { margin: 0; max-width: 840px; font-size: clamp(42px, 7vw, 82px); line-height: .98; letter-spacing: -0.05em; font-weight: 950; }
+    .lead { max-width: 720px; margin: 22px 0 0; color: var(--muted); font-size: clamp(15px, 2vw, 18px); }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 0; }
+    .meta div, .card, .contact {
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+    .meta div { padding: 16px; }
+    .meta span { display: block; color: var(--soft); font-size: 10px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+    .meta strong { display: block; margin-top: 4px; font-size: 14px; }
+
+    main { display: grid; gap: 18px; margin-top: 34px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { padding: 26px; }
+    h2 { margin: 0 0 14px; font-size: 20px; letter-spacing: -0.02em; }
+    p { margin: 0 0 13px; color: var(--muted); }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    li { margin: 8px 0; }
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+    }
+    .contact { margin-top: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .contact p { margin: 0; }
+    .email { color: var(--accent); font-weight: 900; text-decoration: none; white-space: nowrap; }
+    footer { color: var(--soft); font-size: 12px; text-align: center; margin-top: 38px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 24px, 1040px); padding-top: 24px; }
+      .nav, .contact { align-items: flex-start; flex-direction: column; }
+      .meta, .grid { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="Project navigation">
+      <div class="brand"><img class="mark" src="/app-icons/priority-alerts.png" alt="" /><span>Notify - Notification Alert</span></div>
+      <a href="/apps/notify/">Back to the app</a>
+    </nav>
+    <header class="hero">
+      <h1>Privacy Policy</h1>
+      <p class="lead">Notify - Notification Alert uses Android notifications to flag messages you care about, keep a searchable history on your phone, and help you follow up.</p>
+      <div class="meta">
+        <div><span>App version</span><strong>1.0.0</strong></div>
+        <div><span>Last updated</span><strong>December 22, 2026</strong></div>
+        <div><span>Developer</span><strong>Awais Ahmad</strong></div>
+      </div>
+    </header>
+    <main>
+      <section class="card notice">
+        <h2>What notification access allows</h2>
+        <p>When you grant Notification Access, Android can send Notify - Notification Alert sensitive notification content in the background. You can decline access, pause monitoring in the app, or revoke access in Android settings. Pausing leaves saved history and scheduled reminders in place.</p>
+      </section>
+      <section class="card">
+        <h2>What the app reads</h2>
+        <p>The app uses names, icons, and package identifiers to show which installed apps you can watch. It checks your monitoring settings and app selection before reading message content. It does not sign into messaging accounts or send replies.</p>
+        <p>Notification titles, sender names, conversation identifiers, message text, and timestamps help the app match filters, detect duplicates, and create alerts and reminders. In Keywords Only mode, history may include messages that did not trigger an alert.</p>
+      </section>
+      <section class="card">
+        <h2>Storage and retention</h2>
+        <p>Notify - Notification Alert stores history, reminder details, preferences, and saved feedback in private app storage on your device. It does not send your notification history to our servers or sell it for advertising. A screen lock and restricted notification previews can help protect sensitive content.</p>
+        <p>When the app reads or adds history, it removes entries older than seven days and keeps up to 2,000 recent records. It uses temporary fingerprints to recognize repeated notifications.</p>
+      </section>
+      <section class="card">
+        <h2>Alerts and permissions</h2>
+        <p>Notification permission lets the app display alerts. Vibration, exact alarms, and full-screen access support urgent alerts and reminders. Android can let the app restore scheduled reminders after a restart.</p>
+      </section>
+      <section class="card">
+        <h2>Google Play and feedback</h2>
+        <p>Google Play handles optional Premium payments. Notify - Notification Alert checks product identifiers, purchase status, and tokens to enable or restore purchases. The developer does not receive your full card number or banking credentials. Google Play may process device and app version information when checking for updates.</p>
+        <p>Reviews stay on your device unless you choose to share them. The app you share with handles that information under its own terms.</p>
+      </section>
+      <section class="card">
+        <h2>Deleting your data</h2>
+        <p>Delete individual history entries or clear History. Manage reminders separately in Follow Up. Clearing app storage or uninstalling removes local records. Google Play transaction records and copies you shared elsewhere can remain. Restoring a purchase cannot recover your local history.</p>
+      </section>
+      <section class="card">
+        <h2>Children and policy updates</h2>
+        <p>Parents should review access to sensitive notifications before a child uses the app. If data practices change, we will update this policy and its date.</p>
+      </section>
+      <section class="contact">
+        <div><h2>Privacy contact</h2><p>For privacy questions or a deletion request, email Awais Ahmad.</p></div>
+        <a class="email" href="mailto:leonicxapp@gmail.com">leonicxapp@gmail.com</a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

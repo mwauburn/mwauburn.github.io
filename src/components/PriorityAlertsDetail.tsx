@@ -1,7 +1,7 @@
 import { priorityAlerts as project, priorityScreenshots } from '../data/priorityAlerts';
 import AppDetailTemplate from './AppDetailTemplate';
 
-const privacyHref = '/privacy/priority-alerts-privacy-policy.html';
+const privacyHref = '/privacy/notify-privacy-policy.html';
 
 export default function PriorityAlertsDetail(props: {
   setCurrentPage: (page: 'projects') => void;
