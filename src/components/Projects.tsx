@@ -52,7 +52,7 @@ export default function Projects({ t, language, setCurrentPage }: ProjectsProps)
   const openProject = (project: Project) => {
     if (setCurrentPage && ['shukar-daily', 'lumina', 'packsavvy', 'bluetooth-chat', 'priority-alerts'].includes(project.id)) {
       setCurrentPage(project.id);
-      window.history.pushState(null, '', `/apps/${project.id}`);
+      window.history.pushState(null, '', `/apps/${project.id === 'priority-alerts' ? 'notify' : project.id}`);
       window.scrollTo(0, 0);
       return;
     }

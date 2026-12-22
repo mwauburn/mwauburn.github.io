@@ -35,7 +35,7 @@ const PAGE_PATHS: Record<string, string> = {
   'shukar-daily': '/apps/shukar-daily',
   lumina: '/apps/lumina',
   'bluetooth-chat': '/apps/bluetooth-chat',
-  'priority-alerts': '/apps/priority-alerts',
+  'priority-alerts': '/apps/notify',
   packsavvy: '/apps/packprep',
   'flutter-state-management': '/blog/flutter-state-management-2026',
   'flutter-clean-architecture': '/blog/flutter-clean-architecture-2026',
@@ -151,7 +151,7 @@ export default function App() {
         setCurrentPage('shukar-daily');
         setActiveSection('shukar-daily');
         window.scrollTo(0, 0);
-      } else if (hash === '#priority-alerts' || pathname === PAGE_PATHS['priority-alerts']) {
+      } else if (hash === '#priority-alerts' || pathname === PAGE_PATHS['priority-alerts'] || pathname === '/apps/priority-alerts') {
         setCurrentPage('priority-alerts');
         setActiveSection('projects');
         window.scrollTo(0, 0);

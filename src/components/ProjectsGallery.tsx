@@ -328,7 +328,7 @@ export default function ProjectsGallery({ t, language, setCurrentPage, setActive
   const openProject = (projectId: string) => {
     if (VISIBLE_PROJECT_IDS.includes(projectId)) {
       setCurrentPage(projectId);
-      window.history.pushState(null, '', `/apps/${projectId}`);
+      window.history.pushState(null, '', `/apps/${projectId === 'priority-alerts' ? 'notify' : projectId}`);
       window.scrollTo(0, 0);
     }
   };

@@ -104,10 +104,17 @@ const STATIC_ROUTES = [
     image: '/app-icons/bluetooth-chat.jpg',
   },
   {
+    stub: path.join('apps', 'notify', 'index.html'),
+    title: 'Notify - Notification Alert | Awais Ahmad',
+    description: 'Filter Android notifications by app, conversation, or keyword. Search recent messages on your phone and set follow-up reminders.',
+    url: '/apps/notify/',
+    image: '/app-icons/priority-alerts.png',
+  },
+  {
     stub: path.join('apps', 'priority-alerts', 'index.html'),
     title: 'Notify - Notification Alert | Awais Ahmad',
     description: 'Filter Android notifications by app, conversation, or keyword. Search recent messages on your phone and set follow-up reminders.',
-    url: '/apps/priority-alerts/',
+    url: '/apps/notify/',
     image: '/app-icons/priority-alerts.png',
   },
   {
