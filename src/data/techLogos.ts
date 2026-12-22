@@ -1,4 +1,8 @@
 export const techLogos: Record<string, string> = {
+  "React Native": "/tech-icons/react.svg",
+  "TypeScript": "/tech-icons/typescript.svg",
+  "Rust": "/tech-icons/rust.svg",
+  "Expo": "/tech-icons/expo.svg",
   "Flutter": "/tech-icons/flutter.svg",
   "Dart": "/tech-icons/dart.svg",
   "Kotlin": "/tech-icons/kotlin.svg",

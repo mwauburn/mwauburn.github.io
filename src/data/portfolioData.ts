@@ -1,4 +1,5 @@
 import { bluetoothChat } from './bluetoothChat';
+import { priorityAlerts } from './priorityAlerts';
 import { Project, BlogPost, TranslationDict } from '../types';
 
 export const translations: Record<'en' | 'ur', TranslationDict> = {
@@ -214,7 +215,8 @@ export const projectsData: Project[] = [
       demo: "https://packsavvy.awrs.me"
     }
   },
-  bluetoothChat
+  bluetoothChat,
+  priorityAlerts
 ];
 
 export const blogPostsData: BlogPost[] = [

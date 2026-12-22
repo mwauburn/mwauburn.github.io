@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { bluetoothScreenshots } from '../data/bluetoothChat';
+import { priorityScreenshots } from '../data/priorityAlerts';
 import { ExternalLink, Github, Check, X, ArrowUpRight, Award, Flame, Star, Search, MapPin, Compass, AlertCircle, ShoppingBag, CloudRain, Shield, PhoneCall, BarChart2, Plus, Calendar, Moon, Share2, BookOpen, Bell } from 'lucide-react';
 import { Project, TranslationDict } from '../types';
 import { projectsData } from '../data/portfolioData';
@@ -12,6 +13,7 @@ interface ProjectsProps {
 }
 
 const APP_SCREENSHOTS: Record<string, string[]> = {
+  'priority-alerts': priorityScreenshots.slice(0, 3).map(screen => screen.src),
   'bluetooth-chat': bluetoothScreenshots.slice(0, 3).map(screen => screen.src),
   'shukar-daily': [
     '/screens/shukar_01.png',
@@ -35,6 +37,7 @@ const APP_SCREENSHOTS: Record<string, string[]> = {
 };
 
 const SCREEN_THEME: Record<string, string> = {
+  'priority-alerts': 'from-[#063d78] to-[#031427] border-blue-500/30',
   'bluetooth-chat': 'from-[#0c354d] to-[#071521] border-sky-500/30',
   'shukar-daily': 'from-[#041a14] to-[#010a08] border-emerald-500/30 shadow-[0_20px_50px_rgba(4,47,46,0.4)]',
   lumina: 'from-[#1c1303] to-[#080501] border-amber-500/30 shadow-[0_20px_50px_rgba(245,158,11,0.25)]',
@@ -47,7 +50,7 @@ export default function Projects({ t, language, setCurrentPage }: ProjectsProps)
   const isUrdu = language === 'ur';
 
   const openProject = (project: Project) => {
-    if ((project.id === 'shukar-daily' || project.id === 'lumina' || project.id === 'packsavvy' || project.id === 'bluetooth-chat') && setCurrentPage) {
+    if (setCurrentPage && ['shukar-daily', 'lumina', 'packsavvy', 'bluetooth-chat', 'priority-alerts'].includes(project.id)) {
       setCurrentPage(project.id);
       window.history.pushState(null, '', `/apps/${project.id}`);
       window.scrollTo(0, 0);
@@ -84,6 +87,7 @@ export default function Projects({ t, language, setCurrentPage }: ProjectsProps)
   const getProjectIcon = (id: string) => {
     switch (id) {
       case 'bluetooth-chat': return <img src="/app-icons/bluetooth-chat.jpg" alt="" className="h-full w-full rounded-xl" />;
+      case 'priority-alerts':
       case 'shukar-daily':
       case 'lumina':
       case 'packsavvy':

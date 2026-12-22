@@ -219,7 +219,7 @@ export default function AppDetailTemplate({
             {tech.map((item) => (
               <div key={item.name} className="min-w-24 bg-white/80 dark:bg-zinc-950/60 border border-slate-200 dark:border-zinc-900/80 rounded-2xl p-5 flex flex-col items-center gap-3 shadow-xs">
                 {item.icon ? <div className={colors.text}>{item.icon}</div> : (
-                  <img src={techLogos[item.name]} alt="" className="h-9 w-9 object-contain" />
+                  <img src={techLogos[item.name]} alt="" className={`h-9 w-9 object-contain ${item.name === 'Rust' || item.name === 'Expo' ? 'dark:invert' : ''}`} />
                 )}
                 <span className="text-sm font-bold text-slate-800 dark:text-zinc-200">{item.name}</span>
               </div>

@@ -30,6 +30,7 @@ import {
   Bell
 } from 'lucide-react';
 import { bluetoothChat, bluetoothScreenshots } from '../data/bluetoothChat';
+import { priorityAlerts, priorityScreenshots } from '../data/priorityAlerts';
 import { TranslationDict } from '../types';
 
 interface ProjectsGalleryProps {
@@ -54,9 +55,10 @@ interface GalleryProject {
   demo?: string;
 }
 
-const VISIBLE_PROJECT_IDS = ['shukar-daily', 'lumina', 'packsavvy', 'bluetooth-chat'];
+const VISIBLE_PROJECT_IDS = ['shukar-daily', 'lumina', 'packsavvy', 'bluetooth-chat', 'priority-alerts'];
 
 const APP_SCREENSHOTS: Record<string, string[]> = {
+  'priority-alerts': priorityScreenshots.slice(0, 3).map(screen => screen.src),
   'bluetooth-chat': bluetoothScreenshots.slice(0, 3).map(screen => screen.src),
   'shukar-daily': [
     '/screens/shukar_01.png',
@@ -76,6 +78,7 @@ const APP_SCREENSHOTS: Record<string, string[]> = {
 };
 
 const SCREEN_THEME: Record<string, string> = {
+  'priority-alerts': 'from-[#063d78] to-[#031427] border-blue-500/30',
   'bluetooth-chat': 'from-[#0c354d] to-[#071521] border-sky-500/30',
   'shukar-daily': 'from-[#041a14] to-[#010a08] border-emerald-500/30 shadow-[0_20px_50px_rgba(4,47,46,0.4)]',
   lumina: 'from-[#1c1303] to-[#080501] border-amber-500/30 shadow-[0_20px_50px_rgba(245,158,11,0.25)]',
@@ -129,6 +132,11 @@ const GALLERY_PROJECTS: GalleryProject[] = [
     ...bluetoothChat,
     taglineUr: 'انٹرنیٹ کے بغیر بلوٹوتھ پر قریبی لوگوں سے بات کریں، تصاویر بھیجیں اور صوتی پیغامات شیئر کریں۔',
     gradient: bluetoothChat.image
+  },
+  {
+    ...priorityAlerts,
+    taglineUr: 'اہم پیغامات پر الرٹ پائیں اور کسی بھی نوٹیفکیشن سے یاد دہانی بنائیں۔',
+    gradient: priorityAlerts.image
   },
   {
     id: 'navix',
@@ -338,6 +346,7 @@ export default function ProjectsGallery({ t, language, setCurrentPage, setActive
   const getProjectIcon = (id: string) => {
     switch (id) {
       case 'bluetooth-chat': return <img src="/app-icons/bluetooth-chat.jpg" alt="" className="h-full w-full rounded-xl" />;
+      case 'priority-alerts':
       case 'shukar-daily':
       case 'lumina':
       case 'packsavvy':

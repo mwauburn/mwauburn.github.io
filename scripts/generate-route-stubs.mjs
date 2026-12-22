@@ -104,6 +104,13 @@ const STATIC_ROUTES = [
     image: '/app-icons/bluetooth-chat.jpg',
   },
   {
+    stub: path.join('apps', 'priority-alerts', 'index.html'),
+    title: 'Notify - Notification Alert | Awais Ahmad',
+    description: 'Filter Android notifications by app, conversation, or keyword. Search recent messages on your phone and set follow-up reminders.',
+    url: '/apps/priority-alerts/',
+    image: '/app-icons/priority-alerts.png',
+  },
+  {
     // PackPrep page (canonical URL used by the app itself)
     stub: path.join('apps', 'packprep', 'index.html'),
     title: 'PackPrep — Travel Packing List & Trip Planning App | Awais Ahmad',
